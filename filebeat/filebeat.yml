@@ -1,0 +1,16 @@
+filebeat.inputs:
+  - type: filestream
+    id: go-backend-json-logs
+    enabled: true
+    paths:
+      - /var/log/go-app/app.log
+
+processors:
+  - add_fields:
+      target: collector
+      fields:
+        name: filebeat
+        pipeline_stage: collect
+
+output.logstash:
+  hosts: ["logstash:5044"]
